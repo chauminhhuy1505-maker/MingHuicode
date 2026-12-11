@@ -95,7 +95,6 @@ Body.Size = UDim2.new(1, 0, 1, -36)
 Body.Position = UDim2.new(0, 0, 0, 36)
 Body.BackgroundTransparency = 1
 Body.ClipsDescendants = true
-
 local TabList = Instance.new("ScrollingFrame", Body)
 TabList.Size = UDim2.new(0, 135, 1, -10)
 TabList.Position = UDim2.new(0, 6, 0, 5)
@@ -194,7 +193,6 @@ local function AddDropdown(page, text, opts, cb)
         cb(opts[idx])
     end)
 end
-
 local function AddSlider(page, text, minV, maxV, defV, cb)
     local val = defV
     local fr = Instance.new("Frame", page)
@@ -294,25 +292,6 @@ AddButton(pBoss, "Bắt đầu Raid", function()
     if getgenv().MHG.SelectedRaid == "Law" then CommF:InvokeServer("BlackbeardReward", "Microchip", "2")
     else CommF:InvokeServer("RaidsNpc", "Select", getgenv().MHG.SelectedRaid) end
 end)
-
-AddDropdown(pDung, "Vũ khí Dungeon", {"Melee", "Fruit", "Sword", "Gun"}, function(v) getgenv().MHG.DungeonWeapon = v end)
-AddToggle(pDung, "Auto Start Dungeon", false, function(v) getgenv().MHG.AutoStartDungeon = v end)
-AddToggle(pDung, "Auto Pick Item", false, function(v) getgenv().MHG.AutoPickItem = v end)
-AddToggle(pDung, "Không đánh đồng minh", true, function(v) getgenv().MHG.DungeonIgnoreAlly = v end)
-
-AddToggle(pRace, "Auto tìm đảo ẩn nhìn trăng", false, function(v) getgenv().MHG.AutoMirage = v end)
-AddToggle(pRace, "Auto tìm mảnh gương", false, function(v) getgenv().MHG.AutoMirrorFractal = v end)
-AddToggle(pRace, "Đánh Dough King", false, function(v) getgenv().MHG.AutoDoughKing = v end)
-AddToggle(pRace, "Auto Trial V4", false, function(v) getgenv().MHG.AutoTrialV4 = v end)
-AddToggle(pRace, "Auto lắp Gear", false, function(v) getgenv().MHG.AutoGearV4 = v end)
-
-AddToggle(pSea, "Auto kill quái biển", false, function(v) getgenv().MHG.AutoKillSeaBeast = v end)
-AddToggle(pSea, "Dùng súng Dragonstorm bắn quái biển", false, function(v) getgenv().MHG.UseDragonstormSB = v end)
-AddToggle(pSea, "Tìm đảo núi lửa", false, function(v) getgenv().MHG.FindVolcano = v end)
-AddToggle(pSea, "Auto start đảo núi lửa & nhặt xương", false, function(v) getgenv().MHG.AutoVolcano = v end)
-AddToggle(pSea, "Tìm đảo Leviathan", false, function(v) getgenv().MHG.FindLeviathan = v end)
-AddToggle(pSea, "Auto kill Leviathan (Dual Flip)", false, function(v) getgenv().MHG.AutoKillLeviathan = v end)
-
 AddDropdown(pShop, "List bán Kiếm", {"Katana", "Cutlass", "Dual Katana", "Bisento", "Soul Cane"}, function(v) CommF:InvokeServer("BuyItem", v) end)
 AddDropdown(pShop, "List bán Melee", {"BlackLeg", "Electro", "FishmanKarate", "DragonClaw", "Superhuman", "Godhuman"}, function(v) CommF:InvokeServer("Buy" .. v) end)
 AddDropdown(pShop, "List bán Gun", {"Slingshot", "Musket", "Flintlock", "Refined Slingshot", "Kabucha"}, function(v) CommF:InvokeServer("BuyItem", v) end)
@@ -328,9 +307,8 @@ AddButton(pMisc, "Hop Server", function() TeleportService:Teleport(game.PlaceId,
 AddToggle(pMisc, "Tự chuyển server khi có Admin", false, function(v) getgenv().MHG.AntiAdmin = v end)
 AddDropdown(pMisc, "Ngôn ngữ (Việt / Anh / Trung)", {"VI", "EN", "CN"}, function(l)
     getgenv().MHG.Lang = l
-    for k, b in pairs(Tabsdo b.Text = Locales[l][k] end
+    for k, b in pairs(Tabs)do b.Text = Locales[l][k] end
 end)
-
 Pages["Farm"].Visible = true
 Tabs["Farm"].BackgroundColor3 = Color3.fromRGB(0, 140, 210)
 LocalPlayer.Idled:Connect(function()
@@ -349,7 +327,6 @@ RunService.Stepped:Connect(function()
     if getgenv().MHG.NoStun and hum then hum.PlatformStand = false if char:FindFirstChild("Stun") then char.Stun:Destroy() end end
     if getgenv().MHG.WalkOnWater and root and root.Position.Y < 2 then root.CFrame = CFrame.new(root.Position.X, 2.2, root.Position.Z) * root.CFrame.Rotation end
 end)
-
 local function GetQuestData()
     local lv = LocalPlayer.Data.Level.Value
     if lv < 10 then return "BanditQuest1", 1, "Bandit", CFrame.new(1059, 15, 1550)
@@ -467,8 +444,8 @@ task.spawn(function()
                     local col = IsAlly(p) and Color3.fromRGB(80, 220, 120) or Color3.fromRGB(255, 75, 75)
                     UpdateESP(p.Character.Head, "MHG_ESP_HP", hpText, col, getgenv().MHG.ESP_HP)
                 end
-            end
-            for _, obj in ipairs(workspace:GetChildren()) do
+                    end
+                    for _, obj in ipairs(workspace:GetChildren()) do
                 if (obj:IsA("Tool") or string.find(obj.Name, "Fruit")) and obj:FindFirstChild("Handle") then
                     UpdateESP(obj.Handle, "MHG_ESP_FRUIT", obj.Name, Color3.fromRGB(255, 170, 0), getgenv().MHG.ESP_Fruit)
                 elseif string.find(obj.Name, "Chest") and obj:IsA("BasePart") then
@@ -495,8 +472,8 @@ task.spawn(function()
                     if matData then
                         targetMobName = matData.Mob
                         if root and (root.Position - matData.Pos.Position).Magnitude > 400 then TweenTo(matData.Pos, 340) end
-                    end
-                elseif getgenv().MHG.AutoQuestBoss then
+                            end
+                            elseif getgenv().MHG.AutoQuestBoss then
                     targetMobName = getgenv().MHG.SelectedBoss
                 end
                 if not needQuest then
@@ -527,21 +504,3 @@ task.spawn(function()
         end)
     end
 end)
-
-local oldNamecall
-if hookmetamethod then
-    oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
-        local args = {...}
-        local method = getnamecallmethod()
-        if (getgenv().MHG.Aimbot or getgenv().MHG.AimGun or getgenv().MHG.AutoAimSkill) and method == "FireServer" then
-            local target = GetClosestTarget()
-            if target and typeof(args[1]) == "Vector3" then
-                args[1] = target.Position
-                return oldNamecall(self, unpack(args))
-            end
-        end
-        return oldNamecall(self, ...)
-    end)
-end
-
-                 
