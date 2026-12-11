@@ -177,7 +177,10 @@ local function AddButton(page, text, cb)
 end
 
 local function AddDropdown(page, text, opts, cb)
+local function AddDropdown(page, text, opts, cb)
     local idx = 1
+    local isOpen = false
+    
     local btn = Instance.new("TextButton", page)
     btn.Size = UDim2.new(1, -8, 0, 32)
     btn.BackgroundColor3 = Color3.fromRGB(36, 40, 50)
@@ -187,12 +190,49 @@ local function AddDropdown(page, text, opts, cb)
     btn.TextSize = 13
     btn.TextXAlignment = Enum.TextXAlignment.Left
     Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    
+    local listFrame = Instance.new("Frame", page)
+    listFrame.Size = UDim2.new(1, -8, 0, 0)
+    listFrame.BackgroundColor3 = Color3.fromRGB(30, 33, 40)
+    listFrame.Visible = false
+    listFrame.ClipsDescendants = true
+    Instance.new("UICorner", listFrame).CornerRadius = UDim.new(0, 6)
+    
+    local layout = Instance.new("UIListLayout", listFrame)
+    layout.Padding = UDim.new(0, 2)
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+
+    for i, opt in ipairs(opts) do
+        local optBtn = Instance.new("TextButton", listFrame)
+        optBtn.Size = UDim2.new(1, 0, 0, 28)
+        optBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 50)
+        optBtn.Text = "    " .. tostring(opt)
+        optBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+        optBtn.Font = Enum.Font.Gotham
+        optBtn.TextSize = 13
+        optBtn.TextXAlignment = Enum.TextXAlignment.Left
+        
+        optBtn.MouseButton1Click:Connect(function()
+            idx = i
+            btn.Text = "  " .. text .. ": [" .. tostring(opts[idx]) .. "]"
+            listFrame.Visible = false
+            listFrame.Size = UDim2.new(1, -8, 0, 0)
+            isOpen = false
+            cb(opts[idx])
+        end)
+    end
+
     btn.MouseButton1Click:Connect(function()
-        idx = (idx % #opts) + 1
-        btn.Text = "  " .. text .. ": [" .. tostring(opts[idx]) .. "]"
-        cb(opts[idx])
+        isOpen = not isOpen
+        if isOpen then
+            listFrame.Visible = true
+            listFrame.Size = UDim2.new(1, -8, 0, (#opts * 30))
+        else
+            listFrame.Visible = false
+            listFrame.Size = UDim2.new(1, -8, 0, 0)
+        end
     end)
-end
+    end
 local function AddSlider(page, text, minV, maxV, defV, cb)
     local val = defV
     local fr = Instance.new("Frame", page)
