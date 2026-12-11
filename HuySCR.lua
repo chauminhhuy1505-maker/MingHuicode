@@ -177,7 +177,6 @@ local function AddButton(page, text, cb)
 end
 
 local function AddDropdown(page, text, opts, cb)
-local function AddDropdown(page, text, opts, cb)
     local idx = 1
     local isOpen = false
     
@@ -221,7 +220,7 @@ local function AddDropdown(page, text, opts, cb)
             cb(opts[idx])
         end)
     end
-
+   
     btn.MouseButton1Click:Connect(function()
         isOpen = not isOpen
         if isOpen then
@@ -232,7 +231,7 @@ local function AddDropdown(page, text, opts, cb)
             listFrame.Size = UDim2.new(1, -8, 0, 0)
         end
     end)
-    
+end
 local function AddSlider(page, text, minV, maxV, defV, cb)
     local val = defV
     local fr = Instance.new("Frame", page)
