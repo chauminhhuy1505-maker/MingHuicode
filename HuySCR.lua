@@ -512,6 +512,36 @@ task.spawn(function()
                     end
                 end
             end
-            if getgenv().MHG.AutoKillSeaBeast and workspace:FindFirstChild("SeaBeasts") then
+                        if getgenv().MHG.AutoKillSeaBeast and workspace:FindFirstChild("SeaBeasts") then
                 for _, sb in ipairs(workspace.SeaBeasts:GetChildren()) do
+                    local sbRoot = sb:FindFirstChild("HumanoidRootPart")
+                    if sbRoot then
+                        if getgenv().MHG.UseDragonstormSB then EquipWeapon("Dragonstorm") else EquipWeapon(getgenv().MHG.Weapon) end
+                        TweenTo(sbRoot.CFrame * CFrame.new(0, 35, 0), 350)
+                        VirtualUser:CaptureController()
+                        VirtualUser:ClickButton1(Vector2.new())
+                        break
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+local oldNamecall
+if hookmetamethod then
+    oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+        local args = {...}
+        local method = getnamecallmethod()
+        if (getgenv().MHG.Aimbot or getgenv().MHG.AimGun or getgenv().MHG.AutoAimSkill) and method == "FireServer" then
+            local target = GetClosestTarget()
+            if target and typeof(args[1]) == "Vector3" then
+                args[1] = target.Position
+                return oldNamecall(self, unpack(args))
+            end
+        end
+        return oldNamecall(self, ...)
+    end)
+end
+
                  
