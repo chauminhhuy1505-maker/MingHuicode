@@ -232,7 +232,7 @@ local function AddDropdown(page, text, opts, cb)
             listFrame.Size = UDim2.new(1, -8, 0, 0)
         end
     end)
-    end
+    
 local function AddSlider(page, text, minV, maxV, defV, cb)
     local val = defV
     local fr = Instance.new("Frame", page)
